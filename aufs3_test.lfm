@@ -1,0 +1,9 @@
+object Form_AufScript3_Test: TForm_AufScript3_Test
+  Left = 909
+  Height = 535
+  Top = 446
+  Width = 817
+  Caption = 'AufScript3 Test'
+  DesignTimePPI = 144
+  LCLVersion = '1.8.4.0'
+end

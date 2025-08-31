@@ -1,0 +1,12 @@
+backup/*
+*/backup/*
+lib/*
+*.o
+*.exe
+*.bak
+*.ppu
+*.compiled
+*.obj
+*.auf
+AufScript3
+AufScript3.or
