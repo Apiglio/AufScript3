@@ -1,9 +1,82 @@
 object Form_AufScript3_Test: TForm_AufScript3_Test
-  Left = 909
+  Left = 818
   Height = 535
-  Top = 446
+  Top = 326
   Width = 817
   Caption = 'AufScript3 Test'
-  DesignTimePPI = 144
+  ClientHeight = 535
+  ClientWidth = 817
+  OnCreate = FormCreate
   LCLVersion = '1.8.4.0'
+  inline Frame_AufScript1: TFrame_AufScript
+    AnchorSideLeft.Control = Owner
+    AnchorSideTop.Control = Owner
+    AnchorSideRight.Control = Owner
+    AnchorSideRight.Side = asrBottom
+    AnchorSideBottom.Control = Owner
+    AnchorSideBottom.Side = asrBottom
+    Height = 535
+    Width = 817
+    Anchors = [akTop, akLeft, akRight, akBottom]
+    ClientHeight = 535
+    ClientWidth = 817
+    inherited ProgressBar: TProgressBar
+      AnchorSideRight.Control = Frame_AufScript1
+      AnchorSideBottom.Control = Frame_AufScript1
+      Top = 511
+      Width = 549
+    end
+    inherited Memo_out: TMemo
+      AnchorSideTop.Control = Frame_AufScript1
+      AnchorSideRight.Control = Frame_AufScript1
+      Left = 340
+      Height = 503
+      Width = 477
+    end
+    inherited Memo_cmd: TSynEdit
+      AnchorSideLeft.Control = Frame_AufScript1
+      AnchorSideTop.Control = Frame_AufScript1
+      Height = 503
+      Width = 336
+      Gutter.Width = 57
+      inherited SynLeftGutterPartList1: TSynGutterPartList
+        inherited SynGutterLineNumber1: TSynGutterLineNumber
+          Width = 17
+        end
+        inherited SynGutterCodeFolding1: TSynGutterCodeFolding
+          AutoSize = False
+        end
+      end
+    end
+    inherited Splitter_Vert: TSplitter
+      AnchorSideTop.Control = Frame_AufScript1
+      Left = 336
+      Height = 503
+    end
+    inherited Splitter_Horiz: TSplitter
+      AnchorSideLeft.Control = Frame_AufScript1
+      AnchorSideRight.Control = Frame_AufScript1
+      Width = 817
+    end
+    inherited Button_ScriptLoad: TBitBtn
+      AnchorSideBottom.Control = Frame_AufScript1
+      Top = 503
+    end
+    inherited Button_ScriptSave: TBitBtn
+      AnchorSideBottom.Control = Frame_AufScript1
+      Top = 503
+    end
+    inherited Button_run: TBitBtn
+      AnchorSideBottom.Control = Frame_AufScript1
+      Top = 503
+    end
+    inherited Button_pause: TBitBtn
+      AnchorSideBottom.Control = Frame_AufScript1
+      Top = 503
+    end
+    inherited Button_stop: TBitBtn
+      AnchorSideBottom.Control = Frame_AufScript1
+      Top = 503
+    end
+  end
 end
