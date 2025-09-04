@@ -33,10 +33,14 @@ const
 
 type
     TAufScript3 = class
+    protected
+        FDispatcher:TAufs3_Worker;
+        FRoutineMap:TAufs3_Routine;
     public
-        Dispatcher:TAufs3_Worker;
-        RoutineMap:TAufs3_Routine;
+        property RoutineMap:TAufs3_Routine read FRoutineMap;
     public
+        procedure Start;
+        procedure Halt;
         constructor Create;
         destructor Destroy; override;
     end;
@@ -46,17 +50,29 @@ implementation
 
 { TAufScript3 }
 
+procedure TAufScript3.Start;
+begin
+    FDispatcher.Run;
+end;
+
+procedure TAufScript3.Halt;
+begin
+    FDispatcher.Hold;
+    FDispatcher.Reset;
+end;
+
 constructor TAufScript3.Create;
 begin
     inherited Create;
-    RoutineMap:=TAufs3_Routine.Create;
-    Dispatcher:=TAufs3_Worker.Create;
+    FRoutineMap:=TAufs3_Routine.Create;
+    FDispatcher:=TAufs3_Worker.Create;
+    FDispatcher.CurrentPoint:=FRoutineMap;
 end;
 
 destructor TAufScript3.Destroy;
 begin
-    Dispatcher.Free;
-    RoutineMap.Free;
+    FDispatcher.Free;
+    FRoutineMap.Free;
     inherited Destroy;
 end;
 

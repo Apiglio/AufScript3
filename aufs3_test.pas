@@ -37,7 +37,7 @@ begin
     AAuf:=AufScpt.Auf as TAuf;
     aufs3:=TAufScript3.Create;
     try
-        //aufs3;
+        aufs3.Start;
     finally
         aufs3.Free;
     end;

@@ -20,6 +20,7 @@ type
         FDurationRec:Double;
     public
         procedure Execute(Worker:TObject); virtual; abstract;
+        function GetNextRoutine(Worker:TObject):TAufs3_Routine; virtual;
         property NextRoutine:TAufs3_Routine read FNextRoutine;
     end;
 
@@ -28,6 +29,11 @@ type
     end;
 
 implementation
+
+function TAufs3_Routine.GetNextRoutine(Worker:TObject):TAufs3_Routine;
+begin
+    result:=nil; // run once and stop
+end;
 
 
 procedure TA3_Test.Execute(Worker:TObject);
